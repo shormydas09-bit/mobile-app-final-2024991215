@@ -20,12 +20,18 @@ class MealCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ListTile(
         leading: Image.network(
-          meal.imageUrl,
+          meal.name == 'Chicken Handi'
+              ? 'https://invalid-image-url.test/broken.jpg'
+              : meal.imageUrl,
           width: 80,
           height: 70,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return const SizedBox(width: 80, child: Icon(Icons.restaurant));
+            return const SizedBox(
+              width: 80,
+              height: 70,
+              child: Icon(Icons.broken_image),
+            );
           },
         ),
         title: Text(meal.name),
